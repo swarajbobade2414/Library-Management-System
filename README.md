@@ -1,46 +1,62 @@
-# 📚 Library Management System (Tkinter)
+# 📚 Modern Library Management System (CustomTkinter GUI)
 
-A simple **Library Management System** built with **Python (Tkinter GUI)**.  
-It allows librarians to register/login, manage books (add, remove, issue), and view available books in a modern, responsive interface.
-
----
-
-## 🚀 Features
-- 👤 **User Authentication** (Register & Login)
-- ➕ **Add Books**  
-- ❌ **Remove Books**  
-- 📤 **Issue Books** (moves book to issued list)
-- 📚 **View Books** in a **dynamic Listbox with scrollbar**
-- 🎨 **Modern Responsive UI** (dark theme with styled buttons)
+A modern, high-performance **Library Management System** built with **Python 3**, **CustomTkinter**, and **SQLite3 Database**.  
+Featuring a sleek dark/light mode desktop UI with rounded widgets, sidebar navigation, real-time analytics, book issue/return tracking, and audit reporting.
 
 ---
 
-## 🖼️ Screenshots
-### 🔑 Login & Register Screen
-![Login Screen](assets/login.png)
+## ✨ Key Features
 
-### 📚 Library Dashboard
-![Dashboard](assets/dashboard.png)
+- 🎨 **Sleek CustomTkinter UI**: Native desktop interface with rounded corners, dark/light theme switching, and smooth animations.
+- 📌 **Left Sidebar Navigation**: Quick access to **Book Catalog**, **Issue & Return**, **Manage Catalog**, and **Audit History**.
+- 💾 **SQLite Database Engine**: Data automatically persists in `library.db` (`users`, `books`, and `transactions` tables).
+- 🔐 **Librarian Authentication**: Password hashing using SHA-256 for secure logins and account creation.
+- 📊 **Real-time Analytics Cards**: Live stats for **Total Books**, **Available Books**, **Issued Books**, and **Total Members**.
+- 🔍 **Advanced Search & Filtering**: Real-time title/author/ISBN search, category dropdown, and status segmented controls.
+- 📤 **Issue & Return Workflow**: 1-click book issuing to borrowers and return processing.
+- 📜 **Audit History & CSV Export**: Export borrowing transaction logs to CSV files with 1-click.
 
 ---
 
-## 🛠️ Tech Stack
-- **Python 3.x**
-- **Tkinter** (built-in GUI library)
+## 🛠️ Default Admin Credentials
+
+On first run, sample books and a default administrator account are automatically created:
+
+- **Username**: `admin`
+- **Password**: `admin123`
 
 ---
 
 ## 📦 Installation & Setup
-1. Clone the repository:
+
+1. **Clone the repository**:
    ```bash
-   git clone https://github.com/your-username/library-management-tkinter.git
-Navigate to project folder:
+   git clone https://github.com/your-username/Library-Management-System.git
+   cd Library-Management-System
+   ```
 
-bash
-Copy code
-cd library-management-tkinter
-Run the application:
+2. **Install requirements**:
+   ```bash
+   pip install customtkinter
+   ```
 
-bash
-Copy code
-python library.py
+3. **Run the Application**:
+   ```bash
+   python Library.py
+   ```
+
+---
+
+## 📊 Database Schema
+
+`library.db` automatically manages three relational tables:
+
+- `users` — `id`, `username`, `password` (SHA-256), `role`, `created_at`
+- `books` — `id`, `title`, `author`, `category`, `isbn`, `status`, `added_at`
+- `transactions` — `id`, `book_id`, `borrower_name`, `issue_date`, `return_date`, `status`
+
+---
+
+## 📄 License
+
+This project is open source under the [MIT License](LICENSE).
